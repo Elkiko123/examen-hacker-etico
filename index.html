@@ -303,6 +303,15 @@
   .verdict.fail{color:var(--bad)}
 
   .review{margin-top:28px; display:grid; gap:14px}
+  .rev-filter{display:flex; align-items:center; gap:9px; flex-wrap:wrap; padding-bottom:2px}
+  .rev-filter .fbtn{
+    background:#fff; border:1px solid var(--line2); color:var(--txt); font:inherit;
+    font-size:13px; font-weight:650; padding:8px 15px; border-radius:99px; cursor:pointer;
+  }
+  .rev-filter .fbtn:hover{background:var(--soft); border-color:#bfc7d2}
+  .rev-filter .fbtn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .rev-filter .fbtn:disabled{opacity:.5; cursor:not-allowed}
+  .rev-filter .fnote{font-size:12.5px; color:var(--muted)}
   .rev-card{background:#fff; border:1px solid var(--line); border-radius:13px; padding:20px 22px}
   .rev-card.ok{border-left:3px solid var(--ok)}
   .rev-card.no{border-left:3px solid var(--bad)}
@@ -432,7 +441,8 @@
       y su <b>traducción al español</b>: enunciados, opciones, ejercicios de relación y
       explicaciones. Cada intento presenta las preguntas y las opciones en <b>orden aleatorio</b>.
       Al terminar recibirás tu <b>puntaje</b>, el estado de <b>aprobado o reprobado</b> y una
-      <b>retroalimentación detallada</b> con la respuesta correcta y su explicación.
+      <b>retroalimentación detallada</b> con la respuesta correcta y su explicación: puedes
+      <b>ver solo las que fallaste</b> o rendir un <b>examen nuevo con solo esas preguntas</b>.
     </p>
 
     <div class="field-label">Idioma de las preguntas / Language</div>
@@ -523,6 +533,7 @@
       </div>
       <div class="actions" style="justify-content:center">
         <button class="btn" id="btnRetry">Nuevo intento</button>
+        <button class="btn ghost" id="btnWrongOnly">🔁 Repasar solo las que fallaste</button>
         <button class="btn ghost" id="btnHome">Menú principal</button>
         <button class="btn ghost" id="btnToggleReview">Ver retroalimentación</button>
       </div>
@@ -1392,6 +1403,7 @@ let lang="both";       // 'en' | 'es' | 'both'
 let immediate=false, shuffleO=true, useTimer=true;
 let startTime=0, timerInt=null, elapsed=0;
 let mSel=-1;            // concepto seleccionado en el ejercicio de relación (-1 = ninguno)
+let lastWrong=[];       // índices de preguntas falladas en el último intento
 
 const $=id=>document.getElementById(id);
 
@@ -1446,6 +1458,7 @@ document.querySelectorAll(".langopt").forEach(el=>{
 });
 
 $("btnStart").onclick=()=>start();
+$("btnWrongOnly").onclick=()=>start(true);
 $("btnRetry").onclick=()=>show("inicio");
 $("btnHome").onclick=()=>{show("inicio");stopTimer();};
 $("btnToggleReview").onclick=()=>{
@@ -1460,13 +1473,14 @@ function show(id){
   if(id!=="admin") window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function start(){
+function start(onlyWrong){
   immediate=$("optImmediate").checked;
   shuffleO=$("optShuffleO").checked;
   useTimer=$("optTimer").checked;
   const shQ=$("optShuffleQ").checked;
 
-  order = shQ ? shuffle(P.map((_,i)=>i)) : P.map((_,i)=>i);
+  const pool=(onlyWrong && lastWrong.length) ? lastWrong.slice() : P.map((_,i)=>i);
+  order = shQ ? shuffle(pool) : pool;
   answers = order.map(qi=>newAnswer(qi));
   checked = order.map(()=>false);
   current=0;
@@ -1781,6 +1795,8 @@ function finish(){
 
   let correct=0;
   order.forEach((qi,i)=>{ if(isCorrect(qi,answers[i])) correct++; });
+  lastWrong=order.filter((qi,i)=>!isCorrect(qi,answers[i]));
+  $("btnWrongOnly").hidden=lastWrong.length===0;
   const total=order.length;
   const pct=Math.round((correct/total)*100);
   const pass=pct>=70;
@@ -1806,10 +1822,23 @@ function finish(){
 
 function buildReview(){
   const rev=$("review"); rev.innerHTML="";
+  const wrongCount=lastWrong.length;
+
+  const filt=document.createElement("div");
+  filt.className="rev-filter";
+  filt.innerHTML=`<button class="fbtn on" type="button" data-f="all">Todas (${order.length})</button>
+    <button class="fbtn" type="button" data-f="wrong"${wrongCount?"":" disabled"}>Solo incorrectas (${wrongCount})</button>
+    <span class="fnote">${wrongCount?"Con el botón «Repasar solo las que fallaste» puedes rendir un examen nuevo con solo estas "+wrongCount+" pregunta(s).":"¡Respuesta a todas las preguntas! 🎉"}</span>`;
+  rev.appendChild(filt);
+  const noteEl=filt.querySelector(".fnote");
+  if(noteEl) noteEl.dataset.orig=noteEl.textContent;
+  filt.querySelectorAll(".fbtn").forEach(b=>{ b.onclick=()=>applyReviewFilter(b.dataset.f); });
+
   order.forEach((qi,i)=>{
     const q=P[qi], ans=answers[i], ok=isCorrect(qi,ans);
     const card=document.createElement("div");
     card.className="rev-card "+(ok?"ok":"no");
+    card.dataset.ok=ok?"1":"0";
 
     let ua, ca;
     if(q.match){
@@ -1831,6 +1860,20 @@ function buildReview(){
       <div class="rev-exp"><b>💡 Retroalimentación / Feedback:</b>\n${expHtml(q)}</div>`;
     rev.appendChild(card);
   });
+}
+
+/* muestra u oculta las tarjetas de la retroalimentación: todas o solo las incorrectas */
+function applyReviewFilter(f){
+  document.querySelectorAll("#review .fbtn").forEach(b=>b.classList.toggle("on",b.dataset.f===f));
+  document.querySelectorAll("#review .rev-card").forEach(c=>{
+    c.style.display=(f==="wrong" && c.dataset.ok==="1") ? "none" : "";
+  });
+  const n=[...document.querySelectorAll("#review .rev-card")].filter(c=>c.style.display!=="none").length;
+  const note=document.querySelector("#review .fnote");
+  if(note){
+    if(f==="wrong") note.textContent=`Mostrando ${n} de ${order.length} preguntas (solo las incorrectas).`;
+    else if(note.dataset.orig) note.textContent=note.dataset.orig;
+  }
 }
 
 function escapeHtml(s){

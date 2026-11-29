@@ -26,6 +26,7 @@ npx serve .
 - **Retroalimentación inmediata** opcional por pregunta, o al finalizar
 - **Puntaje, aprobado/reprobado** (mínimo 70 %) y tiempo
 - **Ejercicios de relación** a dos columnas (conceptos ↔ descripciones) unidos con **líneas**: clic en un concepto, clic en su descripción; se califican en verde/rojo al comprobar
+- **Retroalimentación completa** al terminar: respuesta correcta, tu respuesta y explicación (EN + ES), con filtro para **ver solo las que fallaste** y botón para rendir un **examen nuevo con solo las preguntas que fallaste**
 - **Acceso con cuenta** (nombre de usuario + contraseña) mediante **Supabase** — obligatorio para entrar al examen
 - **Registro de accesos**: IP, ciudad, país, red/ISP, dispositivo, navegador y sistema operativo de cada inicio de sesión, visible en un **panel de administrador** dentro de la página y en la tabla `login_events` de Supabase
 - Revisión completa con respuesta correcta, tu respuesta y explicación bilingual
