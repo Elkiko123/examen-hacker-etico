@@ -69,6 +69,16 @@
   .langopt.on{background:#fff; border-color:var(--line2); color:var(--accent); font-weight:650; box-shadow:0 1px 2px rgba(16,24,40,.06)}
   .langopt small{display:block; color:var(--muted); font-size:11px; font-weight:400; margin-top:2px}
 
+  /* ---------- selector de modo de práctica ---------- */
+  .modeopts{display:flex; gap:6px; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:5px; flex-wrap:wrap}
+  .modeopt{
+    flex:1; min-width:200px; text-align:left; padding:11px 13px; border-radius:8px;
+    cursor:pointer; font-size:13.5px; color:var(--body); transition:.15s; border:1px solid transparent;
+  }
+  .modeopt:hover{background:#fff; border-color:var(--line)}
+  .modeopt.on{background:#fff; border-color:var(--line2); color:var(--accent); font-weight:650; box-shadow:0 1px 2px rgba(16,24,40,.06)}
+  .modeopt small{display:block; color:var(--muted); font-size:11px; font-weight:400; margin-top:3px}
+
   /* ---------- estadísticas ---------- */
   .stats{
     display:flex; flex-wrap:wrap; background:var(--soft); border:1px solid var(--line);
@@ -443,7 +453,14 @@
       Al terminar recibirás tu <b>puntaje</b>, el estado de <b>aprobado o reprobado</b> y una
       <b>retroalimentación detallada</b> con la respuesta correcta y su explicación: puedes
       <b>ver solo las que fallaste</b> o rendir un <b>examen nuevo con solo esas preguntas</b>.
+      También puedes practicar <b>solo los ejercicios de relacionar</b> o el <b>examen completo</b>.
     </p>
+
+    <div class="field-label">¿Qué quieres practicar?</div>
+    <div class="modeopts" id="modeOpts">
+      <div class="modeopt on" data-mode="all">📚 Examen completo<small>Las 50 preguntas del final, incluidos los relacionar</small></div>
+      <div class="modeopt" data-mode="match">🔗 Solo relacionar<small>Los ejercicios de unir conceptos con descripciones</small></div>
+    </div>
 
     <div class="field-label">Idioma de las preguntas / Language</div>
     <div class="langopts" id="langOpts">
@@ -453,7 +470,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>50</b><span>Preguntas</span></div>
+      <div class="stat"><b id="stTotal">50</b><span>Preguntas</span></div>
       <div class="stat"><b>70%</b><span>Mínimo para aprobar</span></div>
       <div class="stat"><b>∞</b><span>Sin límite de tiempo</span></div>
     </div>
@@ -480,7 +497,7 @@
 
     <div class="actions">
       <button class="btn" id="btnStart">Iniciar examen →</button>
-      <span class="note">50 preguntas · aprobado desde 70% · nuevo orden en cada intento</span>
+      <span class="note" id="startNote">50 preguntas · aprobado desde 70% · nuevo orden en cada intento</span>
     </div>
     <p class="warn">Nota: algunas preguntas incluyen imágenes (exhibits) que se cargan desde la página de origen.</p>
   </section>
@@ -1400,6 +1417,7 @@ let answers=[];        // respuestas del usuario
 let checked=[];        // ¿ya comprobada?
 let current=0;
 let lang="both";       // 'en' | 'es' | 'both'
+let mode="all";        // 'all' (50 preguntas) | 'match' (solo relacionar)
 let immediate=false, shuffleO=true, useTimer=true;
 let startTime=0, timerInt=null, elapsed=0;
 let mSel=-1;            // concepto seleccionado en el ejercicio de relación (-1 = ninguno)
@@ -1457,6 +1475,24 @@ document.querySelectorAll(".langopt").forEach(el=>{
   };
 });
 
+/* ---- modo de práctica: examen completo o solo preguntas de relacionar ---- */
+const MODE_COUNT={all:P.length, match:P.filter(q=>q.match).length};
+document.querySelectorAll(".modeopt").forEach(el=>{
+  el.onclick=()=>{
+    document.querySelectorAll(".modeopt").forEach(x=>x.classList.remove("on"));
+    el.classList.add("on");
+    mode=el.dataset.mode;
+    updateModeUi();
+  };
+});
+function updateModeUi(){
+  const n=MODE_COUNT[mode];
+  $("stTotal").textContent=n;
+  $("startNote").textContent = mode==="match"
+    ? `${n} preguntas de relacionar · aprobado desde 70% · nuevo orden en cada intento`
+    : `${n} preguntas · aprobado desde 70% · nuevo orden en cada intento`;
+}
+
 $("btnStart").onclick=()=>start();
 $("btnWrongOnly").onclick=()=>start(true);
 $("btnRetry").onclick=()=>show("inicio");
@@ -1479,7 +1515,10 @@ function start(onlyWrong){
   useTimer=$("optTimer").checked;
   const shQ=$("optShuffleQ").checked;
 
-  const pool=(onlyWrong && lastWrong.length) ? lastWrong.slice() : P.map((_,i)=>i);
+  let pool;
+  if(onlyWrong && lastWrong.length) pool=lastWrong.slice();
+  else if(mode==="match") pool=P.map((_,i)=>i).filter(i=>P[i].match);
+  else pool=P.map((_,i)=>i);
   order = shQ ? shuffle(pool) : pool;
   answers = order.map(qi=>newAnswer(qi));
   checked = order.map(()=>false);
