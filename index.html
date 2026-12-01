@@ -386,7 +386,7 @@
     <span class="logo">EH</span>
     <div>
       <h1>Examen Final · Ethical Hacker</h1>
-      <div class="sub">Course Final Exam (Self-Paced) · 50 preguntas EN / ES</div>
+      <div class="sub">Course Final Exam (Self-Paced) · 76 preguntas EN / ES</div>
     </div>
   </div>
   <div class="spacer"></div>
@@ -447,7 +447,7 @@
     <div class="eyebrow">Examen de práctica</div>
     <h2>Course Final Exam — Hacker Ético</h2>
     <p class="lead">
-      Las <b>50 preguntas</b> del examen final del curso, con el <b>texto original en inglés</b>
+      Las <b>76 preguntas</b> del examen final del curso, con el <b>texto original en inglés</b>
       y su <b>traducción al español</b>: enunciados, opciones, ejercicios de relación y
       explicaciones. Cada intento presenta las preguntas y las opciones en <b>orden aleatorio</b>.
       Al terminar recibirás tu <b>puntaje</b>, el estado de <b>aprobado o reprobado</b> y una
@@ -458,7 +458,7 @@
 
     <div class="field-label">¿Qué quieres practicar?</div>
     <div class="modeopts" id="modeOpts">
-      <div class="modeopt on" data-mode="all">📚 Examen completo<small>Las 50 preguntas del final, incluidos los relacionar</small></div>
+      <div class="modeopt on" data-mode="all">📚 Examen completo<small>Las 76 preguntas del final, incluidos los relacionar</small></div>
       <div class="modeopt" data-mode="match">🔗 Solo relacionar<small>Los ejercicios de unir conceptos con descripciones</small></div>
     </div>
 
@@ -470,7 +470,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b id="stTotal">50</b><span>Preguntas</span></div>
+      <div class="stat"><b id="stTotal">76</b><span>Preguntas</span></div>
       <div class="stat"><b>70%</b><span>Mínimo para aprobar</span></div>
       <div class="stat"><b>∞</b><span>Sin límite de tiempo</span></div>
     </div>
@@ -497,7 +497,7 @@
 
     <div class="actions">
       <button class="btn" id="btnStart">Iniciar examen →</button>
-      <span class="note" id="startNote">50 preguntas · aprobado desde 70% · nuevo orden en cada intento</span>
+      <span class="note" id="startNote">76 preguntas · aprobado desde 70% · nuevo orden en cada intento</span>
     </div>
     <p class="warn">Nota: algunas preguntas incluyen imágenes (exhibits) que se cargan desde la página de origen.</p>
   </section>
@@ -505,9 +505,9 @@
   <!-- ============ EXAMEN ============ -->
   <section id="examen" class="card hidden">
     <div class="meta">
-      <span>Pregunta <span class="qnum" id="qNum">1</span> de <span id="qTotal">50</span></span>
+      <span>Pregunta <span class="qnum" id="qNum">1</span> de <span id="qTotal">76</span></span>
       <span id="timer" class="hidden">⏱ 00:00</span>
-      <span id="answered">Respondidas: 0/50</span>
+      <span id="answered">Respondidas: 0/76</span>
     </div>
     <div class="progress"><i id="bar"></i></div>
     <div class="meta">
@@ -599,7 +599,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* =========================================================
-   BASE DE PREGUNTAS (50)
+   BASE DE PREGUNTAS (76)
    q / o / e / match  = texto EXACTO en inglés de la página
    qs / os / es / ms  = traducción al español
    a = índices de respuesta correcta en el arreglo o[]
@@ -1407,6 +1407,394 @@ Ejemplos de elementos que un probador querrá asegurarse de limpiar de los siste
  a:[0,3],
  e:"Metasploit is a popular exploitation framework. Metasploit is installed in /usr/share/metasploit-framework by default in Kali Linux. BeEF is an exploitation framework for web application testing. Tor, Proxychains, and Encryption are tools for evasion.",
  es:"Metasploit es un popular framework de explotación. Metasploit está instalado por defecto en /usr/share/metasploit-framework en Kali Linux. BeEF es un framework de explotación para pruebas de aplicaciones web. Tor, Proxychains y la encriptación son herramientas de evasión."}
+,
+
+{q:"A customer uses Infrastructure as a Service (IaaS) as a cloud implementation. Therefore, the cloud customer is responsible for data, applications, runtime, middleware, virtual machines (VMs), containers, and operating systems in VMs hosted in the cloud. What should the cloud customer do before testing the security of the hosted cloud services?",
+ qs:"Un cliente usa la Infraestructura como Servicio (IaaS) como implementación en la nube. Por lo tanto, el cliente en la nube es responsable de los datos, las aplicaciones, el tiempo de ejecución, el middleware, las máquinas virtuales (VM), los contenedores y los sistemas operativos de las VM alojadas en la nube. ¿Qué debe hacer el cliente en la nube antes de probar la seguridad de los servicios en la nube alojados?",
+ o:["run the penetration test in off-peak hours and report the results to the cloud provider",
+    "run the stress test prior to the penetration test and report the results to the cloud provider",
+    "obtain detailed guidelines on how to perform security assessments and penetration testing from the cloud provider",
+    "disable end-to-end encryption in order to conduct the penetration test"],
+ os:["ejecutar la prueba de penetración en horas de menor tráfico e informar los resultados al proveedor de la nube",
+     "ejecutar la prueba de estrés antes de la prueba de penetración e informar los resultados al proveedor de la nube",
+     "obtener directrices detalladas de cómo realizar evaluaciones de seguridad y pruebas de penetración por parte del proveedor de la nube",
+     "deshabilitar el cifrado extremo a extremo para realizar la prueba de penetración"],
+ a:[2],
+ e:"",
+ es:""},
+
+{q:"A penetration tester wants to stealthily scan a firewall for open ports. Which two nmap commands are the best approaches for the task? (Choose two.)",
+ qs:"Un probador de penetración quiere escanear de forma sigilosa un firewall en busca de puertos abiertos. ¿Cuáles dos comandos nmap son los mejores enfoques para la tarea? (Elige dos.)",
+ o:["nmap 192.168.1.1 -f",
+    "nmap 192.168.1.1 -O",
+    "nmap 192.168.1.1 -A",
+    "nmap 192.168.1.1 -F",
+    "nmap 192.168.1.1 -n",
+    "nmap 192.168.1.1 mtu 32"],
+ os:["nmap 192.168.1.1 -f",
+     "nmap 192.168.1.1 -O",
+     "nmap 192.168.1.1 -A",
+     "nmap 192.168.1.1 -F",
+     "nmap 192.168.1.1 -n",
+     "nmap 192.168.1.1 mtu 32"],
+ a:[0,5],
+ e:"",
+ es:""},
+
+{q:"Risk management involves risk appetite and tolerance, risk assessment, risk acceptance, and risk mitigation. Which statement correctly describes the risk management term?",
+ qs:"La gestión de riesgos implica la tolerancia y el apetito al riesgo, la evaluación de riesgos, la aceptación de riesgos y la mitigación de riesgos. ¿Qué declaración describe correctamente el término de gestión de riesgos?",
+ o:["Risk appetite and tolerance is the calculation of the current risk level.",
+    "Risk acceptance is the risk level that an organization is willing to take.",
+    "Risk assessment includes the steps to reduce the risk.",
+    "Risk mitigation is the process of determining an acceptable risk level."],
+ os:["El apetito y la tolerancia al riesgo es el cálculo del nivel de riesgo actual.",
+     "La aceptación de riesgos es el nivel de riesgo que una organización está dispuesta a asumir.",
+     "La evaluación de riesgos incluye los pasos para reducir el riesgo.",
+     "La mitigación de riesgos es el proceso de determinar un nivel de riesgo aceptable."],
+ a:[1],
+ e:"",
+ es:""},
+
+{q:"Refer to the exhibit. What is the advantage of setting up a penetration environment, as displayed in the exhibit?",
+ qs:"Consulta el exhibit. ¿Cuál es la ventaja de configurar un entorno de penetración, como se muestra en el exhibit?",
+ o:["It is an open environment that permits packets to flow freely between devices.",
+    "It is a closed environment that routes the packets over a physical switch.",
+    "It is a closed environment that allows you to perform different attacks and send IP packets between VMs without those packets leaving the physical system.",
+    "It is an open environment that allows for deployment and recovery of devices being tested through quick backup recovery methods."],
+ os:["Es un entorno abierto que permite que los paquetes fluyan libremente entre dispositivos.",
+     "Es un entorno cerrado que enruta los paquetes a través de un switch físico.",
+     "Es un entorno cerrado que te permite realizar diferentes ataques y enviar paquetes IP entre las VM sin que esos paquetes salgan del sistema físico.",
+     "Es un entorno abierto que permite el despliegue y la recuperación de los dispositivos en prueba mediante métodos rápidos de recuperación de copias de seguridad."],
+ a:[2],
+ e:"",
+ es:"",
+ img:"https://infraexam.com/wp-content/uploads/2025/10/Ethical-Hacker-Course-Final-Exam-Answers-05.png"},
+
+{q:"Refer to the exhibit. What is the penetration tester trying to achieve?",
+ qs:"Consulta el exhibit. ¿Qué intenta lograr el probador de penetración?",
+ o:["to steal the hash value of a user credential and use it to create a new user session on the same network",
+    "to manipulate the data being transferred by performing data corruption or data modification",
+    "to spoof an authorized MAC address and bypass a NAC configuration",
+    "to manipulate Kerberos tickets based on available hashes by compromising a vulnerable system and obtaining the local user credentials and password hashes"],
+ os:["robar el valor hash de una credencial de usuario y usarlo para crear una nueva sesión de usuario en la misma red",
+     "manipular los datos que se transfieren mediante corrupción o modificación de datos",
+     "suplantar una dirección MAC autorizada y evadir una configuración NAC",
+     "manipular tickets de Kerberos en función de los hashes disponibles al comprometer un sistema vulnerable y obtener las credenciales del usuario local y los hashes de contraseña"],
+ a:[3],
+ e:"",
+ es:"",
+ img:"https://infraexam.com/wp-content/uploads/2025/10/Ethical-Hacker-Course-Final-Exam-Answers-06.png"},
+
+{q:"A black-box penetration testing is being performed on the network of a client. The penetration tester does not have physical access to the client network but is parked outside. Which Kali Linux tool can the penetration tester use to compromise the Wi-Fi network and break the encryption keys?",
+ qs:"Se está realizando una prueba de penetración de caja negra en la red de un cliente. El probador de penetración no tiene acceso físico a la red del cliente, pero está estacionado fuera. ¿Qué herramienta de Kali Linux puede usar el probador para comprometer la red Wi-Fi y romper las claves de cifrado?",
+ o:["aircrack-ng",
+    "scapy",
+    "wireshark",
+    "nmap"],
+ os:["aircrack-ng",
+     "scapy",
+     "wireshark",
+     "nmap"],
+ a:[0],
+ e:"",
+ es:""},
+
+{q:"Which three tools can be used in a vishing attack? (Choose three.)",
+ qs:"¿Qué tres herramientas se pueden usar en un ataque de vishing? (Elige tres.)",
+ o:["BeEF",
+    "Asterisk",
+    "Nikto",
+    "SET",
+    "SpoofApp",
+    "Nessus",
+    "SpoofCard"],
+ os:["BeEF",
+     "Asterisk",
+     "Nikto",
+     "SET",
+     "SpoofApp",
+     "Nessus",
+     "SpoofCard"],
+ a:[1,4,6],
+ e:"",
+ es:""},
+
+{q:"Which method of influence is a psychological phenomenon in which an individual cannot determine the appropriate mode of behavior?",
+ qs:"¿Qué método de influencia es un fenómeno psicológico en el que un individuo no puede determinar el modo de comportamiento apropiado?",
+ o:["likeness",
+    "authority",
+    "fear",
+    "social proof"],
+ os:["afinidad",
+     "autoridad",
+     "miedo",
+     "prueba social"],
+ a:[3],
+ e:"",
+ es:""},
+
+{q:"Why is it important to validate and filter out invalid session ID values in a web application?",
+ qs:"¿Por qué es importante validar y filtrar los valores de ID de sesión no válidos en una aplicación web?",
+ o:["to prevent on-path attacks",
+    "to prevent session sniffing by attackers",
+    "to prevent predicting session IDs by attackers",
+    "to prevent further exploitation of other web application vulnerabilities"],
+ os:["para prevenir ataques en ruta (on-path)",
+     "para prevenir el rastreo de sesiones por parte de atacantes",
+     "para evitar que los atacantes predigan los ID de sesión",
+     "para prevenir la explotación posterior de otras vulnerabilidades de la aplicación web"],
+ a:[3],
+ e:"",
+ es:""},
+
+{q:"Which two items can be investigated to help detect a cloud account takeover attack? (Choose two.)",
+ qs:"¿Qué dos elementos se pueden investigar para ayudar a detectar un ataque de secuestro de cuenta en la nube? (Elige dos.)",
+ o:["login location",
+    "failed login attempts",
+    "user emails",
+    "normal file sharing patterns",
+    "incoming VPN connections"],
+ os:["ubicación de inicio de sesión",
+     "intentos de inicio de sesión fallidos",
+     "correos electrónicos de los usuarios",
+     "patrones normales de intercambio de archivos",
+     "conexiones VPN entrantes"],
+ a:[0,1],
+ e:"",
+ es:""},
+
+{q:"Which C2 utility is Python-based and uses WebSockets?",
+ qs:"¿Qué utilidad C2 está basada en Python y usa WebSockets?",
+ o:["WMImplant",
+    "Socat",
+    "Wsc2",
+    "Twittor"],
+ os:["WMImplant",
+     "Socat",
+     "Wsc2",
+     "Twittor"],
+ a:[2],
+ e:"",
+ es:""},
+
+{q:"Which two options are PowerShell commands? (Choose two.)",
+ qs:"¿Qué dos opciones son comandos de PowerShell? (Elige dos.)",
+ o:["Get-Location",
+    "Get-Service",
+    "Get-TimedScreenshot",
+    "Get-GPPPassword",
+    "Get-VolumeShadowCopy"],
+ os:["Get-Location",
+     "Get-Service",
+     "Get-TimedScreenshot",
+     "Get-GPPPassword",
+     "Get-VolumeShadowCopy"],
+ a:[0,1],
+ e:"",
+ es:""},
+
+{q:"What Windows-based command-line interface suite of tools can run commands to reveal information about running processes and kill or stop services?",
+ qs:"¿Qué conjunto de herramientas de interfaz de línea de comandos basado en Windows puede ejecutar comandos para revelar información sobre procesos en ejecución y terminar o detener servicios?",
+ o:["Sysinternals",
+    "BloodHound",
+    "Empire",
+    "WinRM"],
+ os:["Sysinternals",
+     "BloodHound",
+     "Empire",
+     "WinRM"],
+ a:[0],
+ e:"",
+ es:""},
+
+{q:"Which tool can be used to enumerate SMB shares and vulnerable Samba implementations?",
+ qs:"¿Qué herramienta se puede usar para enumerar recursos compartidos SMB e implementaciones de Samba vulnerables?",
+ o:["Dig",
+    "Censys",
+    "Recon-ng",
+    "Enum4linux"],
+ os:["Dig",
+     "Censys",
+     "Recon-ng",
+     "Enum4linux"],
+ a:[3],
+ e:"",
+ es:""},
+
+{q:"A cybercriminal uses a valid user account and launches an attack to extract service account credential hashes without sending additional IP packets to the victim and without having domain admin credentials. Which post-exploit attack is being launched?",
+ qs:"Un ciberdelincuente utiliza una cuenta de usuario válida y lanza un ataque para extraer hashes de credenciales de cuentas de servicio sin enviar paquetes IP adicionales a la víctima y sin tener credenciales de administrador de dominio. ¿Qué ataque posterior a la explotación se está lanzando?",
+ o:["On-path",
+    "MAC spoofing",
+    "Kerberoasting",
+    "ARP cache poisoning"],
+ os:["En ruta (On-path)",
+     "Suplantación de MAC",
+     "Kerberoasting",
+     "Envenenamiento de la caché ARP"],
+ a:[2],
+ e:"",
+ es:""},
+
+{q:"Refer to the exhibit. A Reflected XSS attack is being conducted by an attacker on a vulnerable server. Each colored arrow is a step of this attack. What color order represents this attack in progress?",
+ qs:"Consulta el exhibit. Un atacante está realizando un ataque XSS reflejado en un servidor vulnerable. Cada flecha de color es un paso de este ataque. ¿Qué orden de colores representa este ataque en curso?",
+ o:["green, black, yellow, blue, red",
+    "red, black, yellow, blue, green",
+    "blue, red, black, yellow, green",
+    "green, blue, red, black, yellow"],
+ os:["verde, negro, amarillo, azul, rojo",
+     "rojo, negro, amarillo, azul, verde",
+     "azul, rojo, negro, amarillo, verde",
+     "verde, azul, rojo, negro, amarillo"],
+ a:[3],
+ e:"",
+ es:"",
+ img:"https://infraexam.com/wp-content/uploads/2025/10/Ethical-Hacker-Course-Final-Exam-Answers-07.png"},
+
+{q:"A security management system is preparing to push a new configuration to a firewall that involves rebuilding access control lists and security rules. An attacker has a very small time window to bypass the firewall security controls until the new firewall rules take effect. What kind of vulnerability is being exploited by the attacker?",
+ qs:"Un sistema de gestión de seguridad está a punto de aplicar una nueva configuración a un firewall que implica reconstruir las listas de control de acceso y las reglas de seguridad. Un atacante tiene una ventana de tiempo muy pequeña para evadir los controles de seguridad del firewall hasta que las nuevas reglas entren en vigor. ¿Qué tipo de vulnerabilidad está explotando el atacante?",
+ o:["hard-coded credentials",
+    "improper error handling",
+    "remote file inclusion",
+    "race condition"],
+ os:["credenciales codificadas",
+     "manejo inadecuado de errores",
+     "inclusión remota de archivos",
+     "condición de carrera"],
+ a:[3],
+ e:"",
+ es:""},
+
+{q:"Which two social engineering attacks can be launched using BeEF? (Choose two.)",
+ qs:"¿Qué dos ataques de ingeniería social se pueden lanzar usando BeEF? (Elige dos.)",
+ o:["Fake notification bar",
+    "Arduino-based attack vector",
+    "Create a payload and listener",
+    "Powershell attack vectors",
+    "Google phishing"],
+ os:["Barra de notificación falsa",
+     "Vector de ataque basado en Arduino",
+     "Crear un payload y un listener",
+     "Vectores de ataque de PowerShell",
+     "Suplantación de Google (Google phishing)"],
+ a:[0,4],
+ e:"",
+ es:""},
+
+{q:"A penetration tester is preparing the final report after the tests are completed. One remediation recommended by the tester is to close unnecessary open ports and services, remove unnecessary software, and disable unused ports. Which type of cybersecurity control is being recommended?",
+ qs:"Un probador de penetración está preparando el informe final después de completar las pruebas. Una de las remediaciones recomendadas por el probador es cerrar puertos y servicios abiertos innecesarios, eliminar software innecesario y deshabilitar puertos sin usar. ¿Qué tipo de control de ciberseguridad se está recomendando?",
+ o:["physical control",
+    "technical control",
+    "operational control",
+    "administrative control"],
+ os:["control físico",
+     "control técnico",
+     "control operativo",
+     "control administrativo"],
+ a:[1],
+ e:"",
+ es:""},
+
+{q:"A penetration tester is hired by a company to evaluate the security posture of the IT service department. In the final report, the tester recommends that the company implement role-based access control for the data center systems. Which type of control is recommended?",
+ qs:"Una empresa contrata a un probador de penetración para evaluar la postura de seguridad del departamento de servicios de TI. En el informe final, el probador recomienda que la empresa implemente control de acceso basado en roles para los sistemas del centro de datos. ¿Qué tipo de control se recomienda?",
+ o:["physical",
+    "operational",
+    "technical",
+    "administrative"],
+ os:["físico",
+     "operativo",
+     "técnico",
+     "administrativo"],
+ a:[3],
+ e:"",
+ es:""},
+
+{q:"A penetration tester is hired by a company to perform web application vulnerability assessment. The tester has completed the required tests and cleaned the target systems. What next step should be done before closing the assignment?",
+ qs:"Una empresa contrata a un probador de penetración para realizar una evaluación de vulnerabilidades de aplicaciones web. El probador ha completado las pruebas requeridas y ha limpiado los sistemas objetivo. ¿Qué paso debe darse a continuación antes de cerrar el trabajo?",
+ o:["Disable all testing tools.",
+    "Remove shells spawned on exploited systems.",
+    "Remove any user accounts that were created during tests.",
+    "Ask the company personnel to validate that the cleanup efforts are sufficient."],
+ os:["Deshabilitar todas las herramientas de prueba.",
+     "Eliminar los shells creados en los sistemas explotados.",
+     "Eliminar las cuentas de usuario creadas durante las pruebas.",
+     "Pedir al personal de la empresa que valide que los esfuerzos de limpieza son suficientes."],
+ a:[3],
+ e:"",
+ es:""},
+
+{q:"Which three applications are used for cracking passwords? (Choose three.)",
+ qs:"¿Qué tres aplicaciones se usan para descifrar contraseñas? (Elige tres.)",
+ o:["Recon-ng",
+    "Cain",
+    "Shodan",
+    "CeWL",
+    "Hashcat",
+    "John the Ripper"],
+ os:["Recon-ng",
+     "Cain",
+     "Shodan",
+     "CeWL",
+     "Hashcat",
+     "John the Ripper"],
+ a:[1,4,5],
+ e:"",
+ es:""},
+
+{q:"A penetration tester is conducting a gray box penetration test for an organization. The tester wishes to assess vulnerabilities of an IoT device by sending an invalid packet to a proprietary service listening on TCP port 2984. What tool can the tester use in order to send a packet with customized fields to observe the response from the IoT device?",
+ qs:"Un probador de penetración está realizando una prueba de penetración de caja gris para una organización. El probador desea evaluar las vulnerabilidades de un dispositivo IoT enviando un paquete no válido a un servicio propietario que escucha en el puerto TCP 2984. ¿Qué herramienta puede usar el probador para enviar un paquete con campos personalizados y observar la respuesta del dispositivo IoT?",
+ o:["Scapy",
+    "Recon-NG",
+    "Shodan",
+    "Nmap"],
+ os:["Scapy",
+     "Recon-NG",
+     "Shodan",
+     "Nmap"],
+ a:[0],
+ e:"",
+ es:""},
+
+{q:"A penetration tester is searching for a framework that provides a matrix of common tactics and techniques used by attackers, along with recommended mitigations. Which framework will be best suited to provide the requisite information?",
+ qs:"Un probador de penetración busca un framework que proporcione una matriz de tácticas y técnicas comunes utilizadas por los atacantes, junto con las mitigaciones recomendadas. ¿Qué framework será el más adecuado para proporcionar la información requerida?",
+ o:["MITRE",
+    "OWASP WSTG",
+    "NIST SP 800-15",
+    "ISSAF"],
+ os:["MITRE",
+     "OWASP WSTG",
+     "NIST SP 800-15",
+     "ISSAF"],
+ a:[0],
+ e:"",
+ es:""},
+
+{q:"A threat actor has stolen an iPhone and is attempting to jailbreak it to gain access to resources that normally would have been protected. Which type of attack is the threat actor performing?",
+ qs:"Un actor de amenazas ha robado un iPhone e intenta hacerle jailbreak para acceder a recursos que normalmente estarían protegidos. ¿Qué tipo de ataque está realizando el actor de amenazas?",
+ o:["privilege escalation",
+    "metadata service attacks",
+    "side-channel attacks",
+    "credential harvesting"],
+ os:["escalada de privilegios",
+     "ataques al servicio de metadatos",
+     "ataques de canal lateral",
+     "recolección de credenciales"],
+ a:[0],
+ e:"",
+ es:""},
+
+{q:"Which misconfiguration in IoT would allow threat actors to obtain sensitive information from the system and underlying network on IoT devices?",
+ qs:"¿Qué configuración incorrecta en IoT permitiría a los actores de amenazas obtener información sensible del sistema y de la red subyacente en los dispositivos IoT?",
+ o:["error messages and debug handling",
+    "digital certificates",
+    "misconfigured metadata service",
+    "side-channels"],
+ os:["mensajes de error y manejo de depuración",
+     "certificados digitales",
+     "servicio de metadatos mal configurado",
+     "canales laterales"],
+ a:[0],
+ e:"",
+ es:""}
 ];
 
 /* =========================================================
@@ -1417,7 +1805,7 @@ let answers=[];        // respuestas del usuario
 let checked=[];        // ¿ya comprobada?
 let current=0;
 let lang="both";       // 'en' | 'es' | 'both'
-let mode="all";        // 'all' (50 preguntas) | 'match' (solo relacionar)
+let mode="all";        // 'all' (76 preguntas) | 'match' (solo relacionar)
 let immediate=false, shuffleO=true, useTimer=true;
 let startTime=0, timerInt=null, elapsed=0;
 let mSel=-1;            // concepto seleccionado en el ejercicio de relación (-1 = ninguno)
@@ -1817,12 +2205,14 @@ function paintFeedback(){
     yourHtml = ans.length ? asList(ans) : "<i>Sin responder</i>";
   }
 
+  const expBlock = (q.e||q.es)
+    ? `<div style="margin-top:8px"><b>${t("Explanation:","Explicación:")}</b><div class="exp-txt">${expHtml(q)}</div></div>`
+    : "";
   const fb=$("fb");
   fb.className="fb "+(ok?"good":"bad");
   fb.innerHTML=`<b class="tag">${ok?"✅ ¡Correcto! / Correct!":"❌ Incorrecto / Incorrect"}</b>
     <div style="margin-bottom:6px"><b>${t("Correct answer:","Respuesta correcta:")}</b></div>${correctHtml}
-    <div style="margin-top:8px"><b>${t("Your answer:","Tu respuesta:")}</b></div>${yourHtml}
-    <div style="margin-top:8px"><b>${t("Explanation:","Explicación:")}</b><div class="exp-txt">${expHtml(q)}</div></div>`;
+    <div style="margin-top:8px"><b>${t("Your answer:","Tu respuesta:")}</b></div>${yourHtml}${expBlock}`;
 }
 
 /* ============ RESULTADOS ============ */
@@ -1895,8 +2285,9 @@ function buildReview(){
       <span class="badge ${ok?'ok':'no'}">${ok?'CORRECTA':'INCORRECTA'} · Pregunta ${i+1}</span>
       <div class="rev-q">${block(q.q,q.qs)}</div>
       <div class="rev-ans"><span class="lab">Tu respuesta:</span> <span class="${ok?'v ok':'v no'}">${ua}</span></div>
-      <div class="rev-ans"><span class="lab">Respuesta correcta:</span> <span class="v ok">${ca}</span></div>
-      <div class="rev-exp"><b>💡 Retroalimentación / Feedback:</b>\n${expHtml(q)}</div>`;
+      <div class="rev-ans"><span class="lab">Respuesta correcta:</span> <span class="v ok">${ca}</span></div>${(q.e||q.es)
+        ? `<div class="rev-exp"><b>💡 Retroalimentación / Feedback:</b>\n${expHtml(q)}</div>`
+        : ""}`;
     rev.appendChild(card);
   });
 }
