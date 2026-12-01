@@ -391,59 +391,14 @@
   </div>
   <div class="spacer"></div>
   <div class="head-actions">
-    <button class="btn sm hidden" id="btnAdmin" type="button">📋 Accesos</button>
-    <div class="userchip hidden" id="userChip">
-      <div class="u-id"><b id="userName">—</b><span class="u-mail" id="userMail"></span></div>
-      <button class="linkbtn" id="btnLogout" type="button">Salir</button>
-    </div>
     <div class="head-meta">Práctica con retroalimentación</div>
   </div>
 </header>
 
 <div class="wrap">
 
-  <!-- ============ ACCESO (login / registro) ============ -->
-  <section id="auth" class="card">
-    <div class="eyebrow">Acceso requerido</div>
-    <h2>Inicia sesión para continuar</h2>
-    <p class="lead">
-      
-    </p>
-
-    <div class="auth-tabs">
-      <button class="auth-tab on" id="tabLogin" type="button">🔑 Iniciar sesión</button>
-      <button class="auth-tab" id="tabRegister" type="button">✨ Crear cuenta</button>
-    </div>
-
-    <div class="auth-msg" id="authMsg"></div>
-
-    <form id="authForm" novalidate>
-      <div class="form-row">
-        <label for="inpUser">Nombre de usuario</label>
-        <input id="inpUser" type="text" autocomplete="username" required maxlength="20"
-               placeholder="p. ej. hacker123">
-      </div>
-      <div class="form-row">
-        <label for="inpPass">Contraseña</label>
-        <input id="inpPass" type="password" required minlength="6" placeholder="Mínimo 6 caracteres">
-      </div>
-      <div class="actions">
-        <button class="btn" id="btnAuth" type="submit">Entrar →</button>
-        <span class="note" id="authNote">¿No tienes cuenta? Pulsa «Crear cuenta».</span>
-      </div>
-      <p class="hint" style="margin:14px 0 0">
-        El usuario debe tener de <b>3 a 20 caracteres</b>: letras, números, punto, guion o guion bajo.
-        La contraseña, mínimo 6 caracteres.
-      </p>
-    </form>
-    <p class="warn" id="authCfgWarn" hidden>
-      ⚠️ Falta conectar Supabase: reemplaza <b>SUPABASE_URL</b> y <b>SUPABASE_ANON_KEY</b>
-      en <b>index.html</b> con los datos de tu proyecto.
-    </p>
-  </section>
-
   <!-- ============ INICIO ============ -->
-  <section id="inicio" class="card hidden">
+  <section id="inicio" class="card">
     <div class="eyebrow">Examen de práctica</div>
     <h2>Course Final Exam — Hacker Ético</h2>
     <p class="lead">
@@ -559,44 +514,11 @@
     <div class="review hidden" id="review"></div>
   </section>
 
-  <!-- ============ ADMIN: REGISTRO DE ACCESOS ============ -->
-  <section id="admin" class="card hidden">
-    <div class="eyebrow">Panel del administrador</div>
-    <h2>Registro de accesos</h2>
-    <p class="lead">
-      Quiénes han iniciado sesión o se han registrado, <b>cuándo</b> y <b>desde dónde</b>:
-      IP, ciudad, país, proveedor de internet, dispositivo, navegador y sistema operativo.
-    </p>
-
-    <div class="adm-tools">
-      <button class="btn sm" id="btnAdmRefresh" type="button">🔄 Actualizar</button>
-      <button class="btn sm" id="btnAdmBack" type="button">← Menú principal</button>
-      <span class="note" id="admCount"></span>
-    </div>
-
-    <div class="tbl-wrap">
-      <table class="adm">
-        <thead>
-          <tr>
-            <th>Fecha y hora</th><th>Usuario</th><th>Tipo</th><th>IP</th>
-            <th>Ciudad</th><th>País</th><th>Red / ISP</th><th>Dispositivo</th><th>Navegador · SO</th>
-          </tr>
-        </thead>
-        <tbody id="admBody">
-          <tr><td colspan="9" class="adm-empty">Cargando…</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="warn">Los datos también se pueden consultar en el panel de Supabase → <b>Table Editor</b> → tabla <b>login_events</b> (o la vista <b>v_accessos</b>).</p>
-  </section>
-
 </div>
 
 <footer>
   Contenido textual de <a href="https://itexamanswers.net/ethical-hacker-course-final-exam-answers-self-paced.html" target="_blank" rel="noopener">ITExamAnswers.net — Ethical Hacker: Course Final Exam Answers (Self-Paced)</a> (50 preguntas) y de <a href="https://infraexam.com" target="_blank" rel="noopener">InfraExam.com</a> (26 adicionales) · EN original + ES traducción
 </footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* =========================================================
    BASE DE PREGUNTAS (76)
@@ -3065,8 +2987,8 @@ $("btnToggleReview").onclick=()=>{
 };
 
 function show(id){
-  ["auth","inicio","examen","resultados","admin"].forEach(s=>$(s).classList.toggle("hidden", s!==id));
-  if(id!=="admin") window.scrollTo({top:0,behavior:"smooth"});
+  ["inicio","examen","resultados"].forEach(s=>$(s).classList.toggle("hidden", s!==id));
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function start(onlyWrong){
@@ -3482,293 +3404,6 @@ function escapeHtml(s){
   return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-/* =========================================================
-   ACCESO CON SUPABASE (login / registro + control de accesos)
-   ========================================================= */
-const SUPABASE_URL="https://kqtwhublzvgudwrxgnek.supabase.co";   // Project URL (tu proyecto)
-const SUPABASE_ANON_KEY="sb_publishable_yZWp-ylDClVwVdXSaEP6Hw_3SOOFRTi"; // clave publishable (pública) del proyecto
-
-const SB_READY = !!(window.supabase)
-  && /^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(SUPABASE_URL)
-  && SUPABASE_ANON_KEY.length>30 && SUPABASE_ANON_KEY.indexOf("TU-ANON-KEY")<0;
-const sb = SB_READY ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
-let currentUser=null, isAdmin=false, authMode="login";
-
-/* ---------- utilidades de pantalla de acceso ---------- */
-function authMsg(text,kind){
-  const m=$("authMsg");
-  if(!text){ m.className="auth-msg"; m.textContent=""; return; }
-  m.className="auth-msg "+(kind||"err");
-  m.textContent=text;
-}
-function setAuthMode(mode){
-  authMode=mode;
-  $("tabLogin").classList.toggle("on",mode==="login");
-  $("tabRegister").classList.toggle("on",mode==="register");
-  $("btnAuth").textContent = mode==="login" ? "Entrar →" : "Crear cuenta →";
-  $("authNote").textContent = mode==="login"
-    ? "¿No tienes cuenta? Pulsa «Crear cuenta»."
-    : "¿Ya tienes cuenta? Pulsa «Iniciar sesión».";
-  $("inpPass").setAttribute("autocomplete", mode==="login"?"current-password":"new-password");
-  authMsg("");
-}
-/* el usuario se convierte en un correo interno único para Supabase Auth */
-const USER_MAIL_DOMAIN="@examen-hacker-etico.local";
-function userToEmail(u){ return String(u).trim().toLowerCase()+USER_MAIL_DOMAIN; }
-function emailToUser(e){ return String(e||"").split("@")[0]; }
-function normUser(u){ return String(u||"").trim().toLowerCase(); }
-const USER_RE=/^[a-z0-9](?:[a-z0-9_.-]{1,18}[a-z0-9])?$/;
-function currentUserLabel(){
-  if(!currentUser) return "—";
-  const meta=currentUser.user_metadata||{};
-  return meta.username || meta.full_name || emailToUser(currentUser.email) || "—";
-}
-function traduceError(err){
-  const m=(err&&err.message)||String(err||"");
-  const s=m.toLowerCase();
-  if(s.includes("invalid login credentials")) return "Nombre de usuario o contraseña incorrectos.";
-  if(s.includes("email not confirmed")) return "Esa cuenta aún no está activada (confirmación de correo pendiente).";
-  if(s.includes("user already registered")||s.includes("already been registered")) return "Ese nombre de usuario ya está en uso. Elige otro o inicia sesión.";
-  if(s.includes("password should be at least")||s.includes("password is too short")) return "La contraseña debe tener al menos 6 caracteres.";
-  if(s.includes("signup requires a valid password")) return "Escribe una contraseña válida (mínimo 6 caracteres).";
-  if(s.includes("unable to validate email")||s.includes("invalid format")) return "No se pudo generar la cuenta. Usa letras, números, punto, guion o guion bajo en el usuario.";
-  if(s.includes("security purposes")||s.includes("rate limit")||s.includes("too many")) return "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.";
-  if(s.includes("failed to fetch")||s.includes("networkerror")) return "No se pudo conectar con el servidor. Revisa tu conexión a internet.";
-  if(s.includes("database error")) return "Error al crear la cuenta. Revisa que el esquema SQL se haya ejecutado.";
-  return m || "Error inesperado. Inténtalo de nuevo.";
-}
-
-/* ---------- geolocalización aproximada por IP ---------- */
-async function getGeo(){
-  const urls=["https://ipapi.co/json/","https://ipwho.is/"];
-  for(const url of urls){
-    try{
-      const ctrl=new AbortController();
-      const to=setTimeout(()=>ctrl.abort(),6000);
-      const r=await fetch(url,{signal:ctrl.signal,headers:{Accept:"application/json"}});
-      clearTimeout(to);
-      if(!r.ok) continue;
-      const j=await r.json();
-      if(!j || j.error) continue;
-      return {
-        ip:j.ip||null,
-        city:j.city||null,
-        region:j.region||j.region_name||null,
-        country:j.country_name||j.country||null,
-        org:j.org||(j.connection&&(j.connection.isp||j.connection.org))||null,
-        latitude:(typeof j.latitude==="number")?j.latitude:null,
-        longitude:(typeof j.longitude==="number")?j.longitude:null
-      };
-    }catch(e){ /* probar el siguiente */ }
-  }
-  return {};
-}
-function deviceType(ua){
-  if(/ipad|tablet|playbook|silk/i.test(ua)) return "Tablet";
-  if(/mobi|android|iphone|ipod|windows phone/i.test(ua)) return "Móvil";
-  return "Escritorio";
-}
-function osName(ua){
-  if(/windows nt 10|windows nt 11/i.test(ua)) return "Windows 10/11";
-  if(/windows/i.test(ua)) return "Windows";
-  if(/iphone|ipad|ipod/i.test(ua)) return "iOS";
-  if(/mac os x|macintosh/i.test(ua)) return "macOS";
-  if(/android/i.test(ua)) return "Android";
-  if(/cros/i.test(ua)) return "ChromeOS";
-  if(/linux/i.test(ua)) return "Linux";
-  return "—";
-}
-function browserName(ua){
-  if(/edg\/|edgios|edge/i.test(ua)) return "Edge";
-  if(/opr\/|opera/i.test(ua)) return "Opera";
-  if(/chrome\/|crios|chromium/i.test(ua)) return "Chrome";
-  if(/firefox\/|fxios/i.test(ua)) return "Firefox";
-  if(/safari\//i.test(ua)) return "Safari";
-  return "—";
-}
-
-/* ---------- registrar el acceso en la base de datos ---------- */
-async function recordLogin(user,event){
-  if(!sb||!user) return;
-  const geo=await getGeo();
-  const ua=navigator.userAgent||"";
-  const row={
-    user_id:user.id,
-    email:user.email||null,
-    event:event,
-    ip:geo.ip||null,
-    city:geo.city||null,
-    region:geo.region||null,
-    country:geo.country||null,
-    org:geo.org||null,
-    latitude:geo.latitude,
-    longitude:geo.longitude,
-    user_agent:ua,
-    device:deviceType(ua),
-    browser:browserName(ua),
-    os:osName(ua)
-  };
-  const {error}=await sb.from("login_events").insert(row);
-  if(error) console.warn("No se pudo registrar el acceso:",error.message);
-}
-
-/* ---------- sesión ---------- */
-async function refreshAdminButton(){
-  isAdmin=false;
-  if(sb){
-    try{
-      const {data,error}=await sb.rpc("is_admin");
-      if(!error) isAdmin=!!data;
-    }catch(e){ /* sin permisos: se queda como usuario normal */ }
-  }
-  $("btnAdmin").classList.toggle("hidden",!isAdmin);
-}
-function setUiUser(){
-  const chip=$("userChip");
-  if(!currentUser){ chip.classList.add("hidden"); return; }
-  $("userName").textContent=currentUserLabel();
-  $("userMail").textContent="";
-  chip.classList.remove("hidden");
-}
-async function enterApp(user,event){
-  currentUser=user;
-  await recordLogin(user,event);
-  await refreshAdminButton();
-  setUiUser();
-  show("inicio");
-}
-async function initAuth(){
-  if(!sb){
-    show("auth");
-    $("authCfgWarn").hidden=false;
-    $("btnAuth").disabled=true;
-    authMsg("Configura Supabase (URL y anon key) para habilitar el acceso.","err");
-    return;
-  }
-  sb.auth.onAuthStateChange(async (evt,sess)=>{
-    if(evt==="SIGNED_OUT"){
-      currentUser=null; isAdmin=false; setUiUser();
-      $("btnAdmin").classList.add("hidden");
-      $("authForm").reset(); setAuthMode("login");
-      show("auth");
-    }
-  });
-  const {data:{session}}=await sb.auth.getSession();
-  if(session){
-    currentUser=session.user;
-    await refreshAdminButton();
-    setUiUser();
-    show("inicio");
-  }else{
-    show("auth");
-  }
-}
-
-/* ---------- formularios ---------- */
-$("tabLogin").onclick=()=>setAuthMode("login");
-$("tabRegister").onclick=()=>setAuthMode("register");
-
-$("authForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!sb){ authMsg("Supabase aún no está configurado.","err"); return; }
-  const user=normUser($("inpUser").value);
-  const pass=$("inpPass").value;
-  if(!user||!pass){ authMsg("Escribe tu nombre de usuario y tu contraseña."); return; }
-  if(user.length<3||user.length>20){ authMsg("El nombre de usuario debe tener de 3 a 20 caracteres."); return; }
-  if(!USER_RE.test(user)){ authMsg("El usuario solo puede llevar letras, números, punto, guion o guion bajo (sin espacios ni acentos), y debe empezar y terminar con letra o número."); return; }
-  if(pass.length<6){ authMsg("La contraseña debe tener al menos 6 caracteres."); return; }
-  const email=userToEmail(user);
-  const btn=$("btnAuth");
-  btn.disabled=true; btn.textContent="Procesando…";
-  authMsg("");
-  try{
-    let res;
-    if(authMode==="register"){
-      res=await sb.auth.signUp({email,password:pass,options:{data:{username:user,full_name:user}}});
-    }else{
-      res=await sb.auth.signInWithPassword({email,password:pass});
-    }
-    if(res.error) throw res.error;
-    if(authMode==="register" && !res.data.session){
-      authMsg("La confirmación de correo sigue activada en Supabase. Pide al administrador que la desactive: Authentication → Sign In / Providers → Email → «Confirm email» = OFF.","err");
-      return;
-    }
-    await enterApp(res.data.user, authMode==="register"?"register":"login");
-    $("authForm").reset();
-  }catch(err){
-    authMsg(traduceError(err));
-  }finally{
-    btn.disabled=false;
-    btn.textContent = authMode==="login" ? "Entrar →" : "Crear cuenta →";
-  }
-});
-
-$("btnLogout").onclick=async ()=>{
-  if(sb){ try{ await sb.auth.signOut(); }catch(e){} }
-  currentUser=null; isAdmin=false; setUiUser();
-  $("btnAdmin").classList.add("hidden");
-  show("auth");
-};
-
-/* ---------- panel de accesos (solo admin) ---------- */
-function fmtDate(iso){
-  try{ return new Date(iso).toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"}); }
-  catch(e){ return iso; }
-}
-async function loadAccesses(){
-  const body=$("admBody");
-  body.innerHTML='<tr><td colspan="9" class="adm-empty">Cargando…</td></tr>';
-  $("admCount").textContent="";
-  if(!sb){ body.innerHTML='<tr><td colspan="9" class="adm-empty">Supabase no está configurado.</td></tr>'; return; }
-  const [ev,pr]=await Promise.all([
-    sb.from("login_events")
-      .select("created_at,user_id,email,event,ip,city,region,country,org,device,browser,os")
-      .order("created_at",{ascending:false})
-      .limit(200),
-    sb.from("profiles").select("id,full_name")
-  ]);
-  const error=ev.error;
-  const data=ev.data||[];
-  const nameById={};
-  (pr.data||[]).forEach(p=>{ nameById[p.id]=p.full_name; });
-  if(error){
-    body.innerHTML=`<tr><td colspan="9" class="adm-empty">Error al consultar: ${escapeHtml(error.message)}</td></tr>`;
-    return;
-  }
-  $("admCount").textContent=`${data.length} registro(s) · máximo 200`;
-  if(!data.length){
-    body.innerHTML='<tr><td colspan="9" class="adm-empty">Aún no hay accesos registrados.</td></tr>';
-    return;
-  }
-  body.innerHTML=data.map(r=>{
-    const lugar=[r.city,r.region].filter(Boolean).join(", ");
-    const usuario=(r.user_id&&nameById[r.user_id])||emailToUser(r.email);
-    return `<tr>
-      <td>${escapeHtml(fmtDate(r.created_at))}</td>
-      <td><b>${escapeHtml(usuario||"—")}</b></td>
-      <td><span class="pill ${r.event==="register"?"register":"login"}">${r.event==="register"?"Registro":"Inicio"}</span></td>
-      <td class="mono">${escapeHtml(r.ip||"—")}</td>
-      <td>${escapeHtml(lugar||"—")}</td>
-      <td>${escapeHtml(r.country||"—")}</td>
-      <td>${escapeHtml(r.org||"—")}</td>
-      <td>${escapeHtml(r.device||"—")}</td>
-      <td>${escapeHtml(r.browser||"—")} · ${escapeHtml(r.os||"—")}</td>
-    </tr>`;
-  }).join("");
-}
-$("btnAdmin").onclick=()=>{ show("admin"); loadAccesses(); };
-
-$("btnAdmRefresh").onclick=()=>loadAccesses();
-$("btnAdmBack").onclick=()=>show("inicio");
-
-/* ---------- arranque ---------- */
-if(window.__EXAM_PREVIEW__){
-  // modo vista previa (sin bloqueo de acceso)
-}else{
-  setAuthMode("login");
-  initAuth();
-}
 </script>
 </body>
 </html>
